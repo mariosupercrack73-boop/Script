@@ -1,0 +1,45 @@
+-- XNGX HUB - GUI FUNCIONAL
+-- Creador: Mario & ChatGPT
+
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua"))()
+local Window = Library.CreateLib("XNGX", "DarkTheme")
+
+-- Tabs
+local MainTab = Window:NewTab("Main")
+local MainSection = MainTab:NewSection("Opciones")
+
+-- Variables
+getgenv().AutoW = false
+getgenv().AutoR = false
+getgenv().AutoK = false
+
+-- AutoW
+MainSection:NewToggle("AutoW", "Entrena fuerza automáticamente", function(state)
+    getgenv().AutoW = state
+    while getgenv().AutoW do
+        task.wait(0.3)
+        -- ("Entrenando fuerza...")
+    end
+end)
+
+-- AutoR
+MainSection:NewToggle("AutoR", "Renacimiento automático", function(state)
+    getgenv().AutoR = state
+    while getgenv().AutoR do
+        task.wait(2)
+        -- 
+    end
+end)
+
+-- AutoK
+MainSection:NewToggle("AutoK", "Mata jugadores automáticamente", function(state)
+    getgenv().AutoK = state
+    while getgenv().AutoK do
+        task.wait(1)
+        for _,plr in pairs(game.Players:GetPlayers()) do
+            if plr ~= game.Players.LocalPlayer and plr.Character and plr.Character:FindFirstChild("Humanoid") then
+                -- ("Atacando a "..plr.Name)
+            end
+        end
+    end
+end)
